@@ -1,10 +1,10 @@
 /**
  * Vercel Serverless Function entry point for the portfolio API.
  *
- * This file lives inside the Vercel project root (artifacts/portfolio).
- * The shared Express app mounts its endpoints under /api and is exported
- * directly so Vercel can invoke it without starting a long-lived listener.
+ * The portfolio build runs the API workspace build first, which emits this
+ * reusable Express app bundle. Importing the bundle avoids asking Vercel's
+ * TypeScript emitter to compile the API workspace's source import graph.
  */
-import app from "../../api-server/src/app.js";
+import app from "../../api-server/dist/app.mjs";
 
 export default app;
